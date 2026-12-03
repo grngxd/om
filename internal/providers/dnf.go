@@ -13,3 +13,11 @@ func (d Dnf) Install(container containers.Container, packages ...string) error {
 
 	return container.Run(args...)
 }
+
+func (d Dnf) Search(container containers.Container, query string) (string, error) {
+	return container.Output("dnf", "search", query)
+}
+
+func (d Dnf) Sync(container containers.Container) error {
+	return container.Run("sudo", "dnf", "makecache")
+}

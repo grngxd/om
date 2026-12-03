@@ -17,3 +17,11 @@ func (p Pacman) Install(container containers.Container, packages ...string) erro
 
 	return container.Run(args...)
 }
+
+func (p Pacman) Search(container containers.Container, query string) (string, error) {
+	return container.Output("pacman", "-Ss", query)
+}
+
+func (p Pacman) Sync(container containers.Container) error {
+	return container.Run("sudo", "pacman", "-Sy")
+}

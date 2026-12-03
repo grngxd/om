@@ -19,3 +19,11 @@ func (a Apt) Install(container containers.Container, packages ...string) error {
 
 	return container.Run(args...)
 }
+
+func (a Apt) Search(container containers.Container, query string) (string, error) {
+	return container.Output("apt-cache", "search", query)
+}
+
+func (a Apt) Sync(container containers.Container) error {
+	return container.Run("sudo", "apt-get", "update")
+}

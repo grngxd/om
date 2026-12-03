@@ -8,6 +8,8 @@ import (
 type Provider interface {
 	Name() string
 	Install(container containers.Container, packages ...string) error
+	Search(container containers.Container, query string) (string, error)
+	Sync(container containers.Container) error
 }
 
 func Find(c containers.Container) (Provider, error) {
