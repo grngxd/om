@@ -286,29 +286,15 @@ func (c Container) Run(args ...string) error {
 		return fmt.Errorf("no command provided")
 	}
 
-	// _, err := c.Output(
-	// 	"sh", "-c",
-	// 	`command -v "$1" >/dev/null 2>&1`,
-	// 	"om", args[0],
-	// )
-
-	// faster to check if the command exists in the container by running it directly and checking for an error
-	_, err := c.Output(
-		"sh", "-c",
-		`"$@"`,
-		"om", args[0],
-	)
-
+	status, err := c.Status()
 	if err != nil {
-		if strings.Contains(err.Error(), "command not found") {
-			return fmt.Errorf("command %q not found in container, check the command name or install the package", args[0])
-		}
-
-		return fmt.Errorf("failed to execute command in container: %w", err)
+		return fmt.Errorf("failed to get container status: %w", err)
 	}
 
-	if err := c.StartSilently(); err != nil {
-		return err
+	if !status.Running {
+		if err := c.StartSilently(); err != nil {
+			return err
+		}
 	}
 
 	cmd := exec.Command(
