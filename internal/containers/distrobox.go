@@ -17,27 +17,7 @@ func List() ([]Container, error) {
 		return nil, err
 	}
 
-	var containers []Container
-
-	for _, line := range strings.Split(string(output), "\n")[1:] {
-		columns := strings.Split(line, "|")
-
-		if len(columns) < 4 {
-			continue
-		}
-
-		name := strings.TrimSpace(columns[1])
-		image := strings.TrimSpace(columns[3])
-
-		container := New(name, image)
-		if err := container.Ensure(); err != nil {
-			return nil, fmt.Errorf("container does not exist %q: %w", name, err)
-		}
-
-		containers = append(containers, container)
-	}
-
-	return containers, nil
+	return parseContainers(string(output)), nil
 }
 
 func Statuses(containers []Container) (map[string]string, error) {
@@ -61,21 +41,7 @@ func Statuses(containers []Container) (map[string]string, error) {
 		return nil, err
 	}
 
-	statuses := make(map[string]string)
-
-	for _, line := range strings.Split(strings.TrimSpace(string(output)), "\n") {
-		columns := strings.Split(line, "|")
-		if len(columns) != 2 {
-			continue
-		}
-
-		name := strings.TrimPrefix(strings.TrimSpace(columns[0]), "/")
-		status := strings.TrimSpace(columns[1])
-
-		statuses[name] = status
-	}
-
-	return statuses, nil
+	return parseStatuses(string(output)), nil
 }
 
 func (c Container) Exists() (bool, error) {
@@ -354,18 +320,9 @@ func Find(name string) (Container, error) {
 		return Container{}, err
 	}
 
-	for _, line := range strings.Split(string(output), "\n") {
-		columns := strings.Split(line, "|")
-
-		if len(columns) < 4 {
-			continue
-		}
-
-		containerName := strings.TrimSpace(columns[1])
-		image := strings.TrimSpace(columns[3])
-
-		if containerName == name {
-			return New(containerName, image), nil
+	for _, container := range parseContainers(string(output)) {
+		if container.Name == name {
+			return container, nil
 		}
 	}
 
