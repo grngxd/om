@@ -18,7 +18,7 @@ func Install(args ...string) {
 	var container containers.Container
 	var pkg string
 
-	// Explicit container: om install arch fastfetch
+	// om install <container> <pkg>
 	if len(args) > 1 {
 		var err error
 		container, err = containers.Find(args[0])
@@ -29,7 +29,7 @@ func Install(args ...string) {
 
 		pkg = args[1]
 	} else {
-		// Automatic selection: om install fastfetch
+		// om install <pkg>
 		var err error
 		container, err = SelectContainer()
 		if err != nil {

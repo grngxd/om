@@ -5,7 +5,7 @@ import (
 	"os"
 )
 
-func Execute() {
+func Run() {
 	if len(os.Args) < 2 || os.Args[1] == "help" {
 		commands.Usage(false, os.Args[1:]...)
 		return
@@ -29,8 +29,8 @@ func Execute() {
 	// packages
 	case "install", "i":
 		commands.Install(os.Args[2:]...)
-	// case "uninstall", "un":
-	// 	commands.Uninstall(os.Args[2:]...)
+	case "uninstall", "un":
+		commands.Uninstall(os.Args[2:]...)
 	case "search", "s":
 		commands.Search(os.Args[2:]...)
 

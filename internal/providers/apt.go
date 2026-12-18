@@ -20,6 +20,12 @@ func (a Apt) Install(container containers.Container, packages ...string) error {
 	return container.Run(args...)
 }
 
+func (a Apt) Uninstall(container containers.Container, packages ...string) error {
+	args := append([]string{"sudo", "apt-get", "remove", "-y"}, packages...)
+
+	return container.Run(args...)
+}
+
 func (a Apt) Search(container containers.Container, query string) (string, error) {
 	return container.Output("apt-cache", "search", query)
 }

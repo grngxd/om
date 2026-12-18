@@ -7,8 +7,11 @@ import (
 
 type Provider interface {
 	Name() string
-	Install(container containers.Container, packages ...string) error
 	Search(container containers.Container, query string) (string, error)
+
+	Install(container containers.Container, packages ...string) error
+	Uninstall(container containers.Container, packages ...string) error
+
 	Sync(container containers.Container) error
 }
 

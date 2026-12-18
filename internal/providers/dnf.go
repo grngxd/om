@@ -14,6 +14,12 @@ func (d Dnf) Install(container containers.Container, packages ...string) error {
 	return container.Run(args...)
 }
 
+func (d Dnf) Uninstall(container containers.Container, packages ...string) error {
+	args := append([]string{"sudo", "dnf", "remove", "-y"}, packages...)
+
+	return container.Run(args...)
+}
+
 func (d Dnf) Search(container containers.Container, query string) (string, error) {
 	return container.Output("dnf", "search", query)
 }

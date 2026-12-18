@@ -18,6 +18,14 @@ func (p Pacman) Install(container containers.Container, packages ...string) erro
 	return container.Run(args...)
 }
 
+func (p Pacman) Uninstall(container containers.Container, packages ...string) error {
+	args := append([]string{
+		"sudo", "pacman", "-R", "--noconfirm",
+	}, packages...)
+
+	return container.Run(args...)
+}
+
 func (p Pacman) Search(container containers.Container, query string) (string, error) {
 	return container.Output("pacman", "-Ss", query)
 }
